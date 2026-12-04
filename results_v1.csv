@@ -1,0 +1,49 @@
+test,asset,value,n
+fixed_lag_corr,Copper,0.499,142
+fixed_lag_corr_2014-22,Copper,0.826,96
+fixed_lag_corr_2023-26,Copper,-0.369,46
+fixed_lag_corr,Iron ore,0.443,142
+fixed_lag_corr_2014-22,Iron ore,0.480,96
+fixed_lag_corr_2023-26,Iron ore,0.344,46
+fixed_lag_corr,AUD/USD,0.437,142
+fixed_lag_corr_2014-22,AUD/USD,0.702,96
+fixed_lag_corr_2023-26,AUD/USD,-0.251,46
+fixed_lag_corr,KOSPI,0.205,142
+fixed_lag_corr_2014-22,KOSPI,0.744,96
+fixed_lag_corr_2023-26,KOSPI,-0.202,46
+ctrl_beta_imp,Copper,0.729,131
+ctrl_t_imp,Copper,1.042,131
+ctrl_r2_added_by_imp,Copper,0.009,131
+ctrl_beta_imp,Iron ore,2.282,131
+ctrl_t_imp,Iron ore,1.379,131
+ctrl_r2_added_by_imp,Iron ore,0.038,131
+ctrl_beta_imp,AUD/USD,0.053,131
+ctrl_t_imp,AUD/USD,0.177,131
+ctrl_r2_added_by_imp,AUD/USD,0.000,131
+ctrl_beta_imp,KOSPI,-1.829,131
+ctrl_t_imp,KOSPI,-1.459,131
+ctrl_r2_added_by_imp,KOSPI,0.034,131
+fwd_beta_level,Copper,2.666,139
+fwd_t_level,Copper,2.030,139
+fwd_t_change3m,Copper,2.130,139
+fwd_avg_ret_when_rising,Copper,9.683,72
+fwd_avg_ret_when_falling,Copper,2.033,67
+fwd_hit_rate_rising_means_up,Copper,0.612,139
+fwd_beta_level,Iron ore,2.361,139
+fwd_t_level,Iron ore,1.597,139
+fwd_t_change3m,Iron ore,2.041,139
+fwd_avg_ret_when_rising,Iron ore,6.408,72
+fwd_avg_ret_when_falling,Iron ore,-2.526,67
+fwd_hit_rate_rising_means_up,Iron ore,0.554,139
+fwd_beta_level,AUD/USD,0.568,140
+fwd_t_level,AUD/USD,1.193,140
+fwd_t_change3m,AUD/USD,2.066,140
+fwd_avg_ret_when_rising,AUD/USD,-0.396,73
+fwd_avg_ret_when_falling,AUD/USD,-3.562,67
+fwd_hit_rate_rising_means_up,AUD/USD,0.586,140
+fwd_beta_level,KOSPI,-0.143,141
+fwd_t_level,KOSPI,-0.077,141
+fwd_t_change3m,KOSPI,2.321,141
+fwd_avg_ret_when_rising,KOSPI,16.296,74
+fwd_avg_ret_when_falling,KOSPI,2.601,67
+fwd_hit_rate_rising_means_up,KOSPI,0.582,141

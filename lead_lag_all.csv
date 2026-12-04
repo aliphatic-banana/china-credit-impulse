@@ -1,0 +1,153 @@
+impulse,asset,lag,corr,n
+ex-govt,Copper,0,-0.024,142
+ex-govt,Copper,1,0.069,142
+ex-govt,Copper,2,0.174,142
+ex-govt,Copper,3,0.259,142
+ex-govt,Copper,4,0.318,142
+ex-govt,Copper,5,0.371,142
+ex-govt,Copper,6,0.416,142
+ex-govt,Copper,7,0.455,142
+ex-govt,Copper,8,0.489,142
+ex-govt,Copper,9,0.499,142
+ex-govt,Copper,10,0.498,142
+ex-govt,Copper,11,0.474,142
+ex-govt,Copper,12,0.444,142
+ex-govt,Copper,13,0.397,142
+ex-govt,Copper,14,0.351,141
+ex-govt,Copper,15,0.306,140
+ex-govt,Copper,16,0.255,139
+ex-govt,Copper,17,0.195,138
+ex-govt,Copper,18,0.131,137
+ex-govt,Iron ore,0,0.270,142
+ex-govt,Iron ore,1,0.332,142
+ex-govt,Iron ore,2,0.391,142
+ex-govt,Iron ore,3,0.443,142
+ex-govt,Iron ore,4,0.473,142
+ex-govt,Iron ore,5,0.491,142
+ex-govt,Iron ore,6,0.500,142
+ex-govt,Iron ore,7,0.478,142
+ex-govt,Iron ore,8,0.470,142
+ex-govt,Iron ore,9,0.443,142
+ex-govt,Iron ore,10,0.395,142
+ex-govt,Iron ore,11,0.356,142
+ex-govt,Iron ore,12,0.307,142
+ex-govt,Iron ore,13,0.234,142
+ex-govt,Iron ore,14,0.186,141
+ex-govt,Iron ore,15,0.126,140
+ex-govt,Iron ore,16,0.048,139
+ex-govt,Iron ore,17,-0.016,138
+ex-govt,Iron ore,18,-0.072,137
+ex-govt,AUD/USD,0,0.216,142
+ex-govt,AUD/USD,1,0.306,142
+ex-govt,AUD/USD,2,0.390,142
+ex-govt,AUD/USD,3,0.442,142
+ex-govt,AUD/USD,4,0.457,142
+ex-govt,AUD/USD,5,0.476,142
+ex-govt,AUD/USD,6,0.485,142
+ex-govt,AUD/USD,7,0.493,142
+ex-govt,AUD/USD,8,0.483,142
+ex-govt,AUD/USD,9,0.437,142
+ex-govt,AUD/USD,10,0.394,142
+ex-govt,AUD/USD,11,0.337,142
+ex-govt,AUD/USD,12,0.276,142
+ex-govt,AUD/USD,13,0.215,142
+ex-govt,AUD/USD,14,0.148,141
+ex-govt,AUD/USD,15,0.098,140
+ex-govt,AUD/USD,16,0.065,139
+ex-govt,AUD/USD,17,0.026,138
+ex-govt,AUD/USD,18,-0.032,137
+ex-govt,KOSPI,0,-0.022,142
+ex-govt,KOSPI,1,0.057,142
+ex-govt,KOSPI,2,0.121,142
+ex-govt,KOSPI,3,0.167,142
+ex-govt,KOSPI,4,0.212,142
+ex-govt,KOSPI,5,0.231,142
+ex-govt,KOSPI,6,0.235,142
+ex-govt,KOSPI,7,0.249,142
+ex-govt,KOSPI,8,0.234,142
+ex-govt,KOSPI,9,0.205,142
+ex-govt,KOSPI,10,0.169,142
+ex-govt,KOSPI,11,0.115,142
+ex-govt,KOSPI,12,0.050,142
+ex-govt,KOSPI,13,-0.017,142
+ex-govt,KOSPI,14,-0.077,141
+ex-govt,KOSPI,15,-0.139,140
+ex-govt,KOSPI,16,-0.203,139
+ex-govt,KOSPI,17,-0.259,138
+ex-govt,KOSPI,18,-0.313,137
+headline,Copper,0,-0.142,71
+headline,Copper,1,-0.027,70
+headline,Copper,2,0.130,69
+headline,Copper,3,0.289,68
+headline,Copper,4,0.387,67
+headline,Copper,5,0.469,66
+headline,Copper,6,0.508,65
+headline,Copper,7,0.563,64
+headline,Copper,8,0.610,63
+headline,Copper,9,0.615,62
+headline,Copper,10,0.584,61
+headline,Copper,11,0.512,60
+headline,Copper,12,0.451,59
+headline,Copper,13,0.386,58
+headline,Copper,14,0.260,57
+headline,Copper,15,0.075,56
+headline,Copper,16,-0.100,55
+headline,Copper,17,-0.252,54
+headline,Copper,18,-0.307,53
+headline,Iron ore,0,0.355,71
+headline,Iron ore,1,0.443,70
+headline,Iron ore,2,0.542,69
+headline,Iron ore,3,0.641,68
+headline,Iron ore,4,0.700,67
+headline,Iron ore,5,0.718,66
+headline,Iron ore,6,0.649,65
+headline,Iron ore,7,0.529,64
+headline,Iron ore,8,0.366,63
+headline,Iron ore,9,0.183,62
+headline,Iron ore,10,0.058,61
+headline,Iron ore,11,-0.045,60
+headline,Iron ore,12,-0.028,59
+headline,Iron ore,13,-0.000,58
+headline,Iron ore,14,-0.030,57
+headline,Iron ore,15,-0.165,56
+headline,Iron ore,16,-0.333,55
+headline,Iron ore,17,-0.455,54
+headline,Iron ore,18,-0.424,53
+headline,AUD/USD,0,0.142,71
+headline,AUD/USD,1,0.274,70
+headline,AUD/USD,2,0.408,69
+headline,AUD/USD,3,0.499,68
+headline,AUD/USD,4,0.497,67
+headline,AUD/USD,5,0.491,66
+headline,AUD/USD,6,0.472,65
+headline,AUD/USD,7,0.512,64
+headline,AUD/USD,8,0.544,63
+headline,AUD/USD,9,0.492,62
+headline,AUD/USD,10,0.387,61
+headline,AUD/USD,11,0.236,60
+headline,AUD/USD,12,0.116,59
+headline,AUD/USD,13,0.053,58
+headline,AUD/USD,14,-0.043,57
+headline,AUD/USD,15,-0.134,56
+headline,AUD/USD,16,-0.189,55
+headline,AUD/USD,17,-0.225,54
+headline,AUD/USD,18,-0.208,53
+headline,KOSPI,0,-0.028,71
+headline,KOSPI,1,0.108,70
+headline,KOSPI,2,0.239,69
+headline,KOSPI,3,0.347,68
+headline,KOSPI,4,0.425,67
+headline,KOSPI,5,0.471,66
+headline,KOSPI,6,0.499,65
+headline,KOSPI,7,0.514,64
+headline,KOSPI,8,0.493,63
+headline,KOSPI,9,0.432,62
+headline,KOSPI,10,0.368,61
+headline,KOSPI,11,0.243,60
+headline,KOSPI,12,0.145,59
+headline,KOSPI,13,0.039,58
+headline,KOSPI,14,-0.060,57
+headline,KOSPI,15,-0.166,56
+headline,KOSPI,16,-0.270,55
+headline,KOSPI,17,-0.335,54
+headline,KOSPI,18,-0.385,53

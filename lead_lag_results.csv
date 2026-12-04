@@ -1,0 +1,9 @@
+impulse,asset,best_lag,corr,n,beta_pp_per_1pct,hac_t,r2_with_usd,corr_pre2021,corr_from2021
+ex-govt,Copper,9,0.499,142,1.067,1.166,0.608,0.675,0.400
+ex-govt,Iron ore,6,0.500,142,2.763,1.741,0.396,-0.039,0.680
+ex-govt,AUD/USD,7,0.493,142,0.233,0.769,0.690,0.673,0.396
+ex-govt,KOSPI,7,0.249,142,-0.767,-0.535,0.375,0.662,0.201
+headline,Copper,9,0.615,62,2.501,4.523,0.508,,
+headline,Iron ore,5,0.718,66,4.329,3.474,0.634,,
+headline,AUD/USD,8,0.544,63,0.535,1.736,0.532,,
+headline,KOSPI,7,0.514,64,2.286,1.371,0.553,,
