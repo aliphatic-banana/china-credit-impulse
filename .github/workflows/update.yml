@@ -35,4 +35,4 @@ jobs:
           git add -A docs signal_log.csv raw credit_impulse_v0.csv credit_impulse_v0.png
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "Tracker update $(date -u +%Y-%m-%d)"
-          git push
+          git pull --rebase -X theirs origin main && git push
