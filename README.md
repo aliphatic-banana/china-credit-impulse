@@ -1,6 +1,20 @@
-# China credit impulse vs global assets
+# China credit impulse tracker
 
-Builds China's credit impulse from PBoC total social financing (TSF) data and tests how well it leads copper, iron ore, AUD/USD and the KOSPI.
+A live tracker of China's credit impulse, built from PBoC total social financing (TSF) data. It is backed by a backtest of how well the impulse leads copper, iron ore, AUD/USD and the KOSPI.
+
+**Live page:** `docs/index.html` (published with GitHub Pages once the repo is public). **Signal log:** [signal_log.csv](signal_log.csv). Each row is written once, when that month's data arrives, and never edited.
+
+## How the tracker runs
+| Step | What | When |
+|---|---|---|
+| 1 | The PBoC publishes the month's TSF data (金融统计数据报告) | around the 10th-15th of the next month |
+| 2 | Add the year-to-date figures: `python add_release.py YYYY-MM --total ... --source URL` (or edit `raw/pboc_releases_<year>_cumulative.csv` on GitHub) | same day, about 2 minutes |
+| 3 | GitHub Action (`.github/workflows/update.yml`) refreshes prices and GDP, rebuilds the impulse, appends the new signal to the log, and rewrites the page | on that push, plus every Monday and daily on the 12th-18th |
+
+New NBS quarterly GDP goes in `raw/nbs_gdp.csv`. Until it's published, the latest quarter is projected from y/y nominal growth.
+
+**Signal:** the private (ex-government-bond) impulse as published, compared with 3 months earlier. RISING / FALLING.
+
 
 ![China credit impulse](credit_impulse_v0.png)
 
@@ -34,6 +48,7 @@ Raw downloads are saved, with dates, in `raw/`.
 ## Run
 ```
 pip install -r requirements.txt
+python tracker.py           # everything: refresh, rebuild, log, page (add --offline to skip downloads)
 python build_impulse.py      # impulse + chart  -> credit_impulse_v0.csv/.png
 python test_leads.py         # lead-lag scan    -> lead_lag_*.csv, lead_lag_v0.png, overlay_v0.png
 python test_v1.py            # fixed lag, rolling, forward, direction -> results_v1.csv, *_v1.png

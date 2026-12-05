@@ -1,0 +1,38 @@
+name: Update tracker
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"        # every Monday 01:00 UTC (09:00 Singapore): refresh prices
+    - cron: "0 1 12-18 * *"    # daily around the PBoC release window
+  push:
+    branches: [main]
+    paths: ["raw/pboc_releases_*", "raw/nbs_gdp.csv", "raw/pboc_tsf_*", "*.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tracker
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pandas numpy matplotlib statsmodels requests
+      - name: Refresh data, rebuild impulse, log signal, write page
+        run: python tracker.py
+      - name: Commit results
+        run: |
+          git config user.name "tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs signal_log.csv raw credit_impulse_v0.csv credit_impulse_v0.png
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Tracker update $(date -u +%Y-%m-%d)"
+          git push

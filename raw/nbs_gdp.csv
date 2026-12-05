@@ -1,0 +1,9 @@
+period,gdp_100m_yuan,kind,source
+2023,1294272,annual_revised,https://www.stats.gov.cn/english/PressRelease/202412/t20241231_1958128.html
+2024,1348066,annual_final,https://www.stats.gov.cn/english/PressRelease/202512/t20251230_1962210.html
+2024Q4,373726,quarter,https://www.stats.gov.cn/english/PressRelease/202502/t20250207_1958578.html
+2025,1401879,annual_prelim,https://www.stats.gov.cn/english/PressRelease/202601/t20260121_1962363.html
+2025Q4,387911,quarter,https://www.stats.gov.cn/english/PressRelease/202601/t20260121_1962363.html
+2026Q1,334193,quarter,https://www.stats.gov.cn/english/PressRelease/202604/t20260420_1963362.html
+2026Q2,361511,quarter,https://www.stats.gov.cn/english/PressRelease/202607/t20260717_1964160.html
+2026Q3,375367,quarter,https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html

@@ -34,7 +34,7 @@ LAGS = range(0, 19)
 def latest(p): return sorted(RAW.glob(p))[-1]
 
 def fred(code, how="mean"):
-    d = pd.read_csv(latest(f"fred_{code}_*"))
+    d = pd.read_csv(latest(f"fred_{code}*"))
     d.columns = ["date", "v"]
     d["v"] = pd.to_numeric(d["v"], errors="coerce")
     d = d.dropna()
@@ -42,7 +42,7 @@ def fred(code, how="mean"):
     return d.groupby("m")["v"].mean()
 
 def kospi():
-    j = json.loads(latest("yahoo_KS11_monthly_*").read_text())["chart"]["result"][0]
+    j = json.loads(latest("yahoo_KS11_monthly*").read_text())["chart"]["result"][0]
     kst = dt.timezone(dt.timedelta(hours=9))
     idx = [pd.Period(dt.datetime.fromtimestamp(t, kst).date(), freq="M") for t in j["timestamp"]]
     s = pd.Series(j["indicators"]["quote"][0]["close"], index=idx, dtype=float).dropna()

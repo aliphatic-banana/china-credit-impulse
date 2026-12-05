@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>China Credit Impulse Tracker</title>
+<style>
+:root{--bg:#fff;--fg:#191919;--mut:#666;--line:#e6e6e6;--card:#fafafa;--up:#1a6fd1;--upbg:#e3f0fc;--dn:#555;--dnbg:#eee}
+@media (prefers-color-scheme:dark){:root{--bg:#151515;--fg:#eee;--mut:#9c9c9c;--line:#333;--card:#1d1d1d;--up:#6fb0ff;--upbg:#13304f;--dn:#ccc;--dnbg:#2a2a2a}
+img.chart{background:#fff;border-radius:6px}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;margin:0 0 4px} h2{font-size:19px;margin:36px 0 8px}
+.sub{color:var(--mut);margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .k{color:var(--mut);font-size:13px} .tile .v{font-size:28px;font-weight:600} .tile .s{color:var(--mut);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.up{color:var(--up);background:var(--upbg)} .down{color:var(--dn);background:var(--dnbg)}
+.big.pill{font-size:22px;padding:4px 14px}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:500} td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto} img.chart{width:100%;height:auto;margin-top:8px}
+.note{color:var(--mut);font-size:13px} .warn{color:#b45309;font-size:13px}
+a{color:var(--up)}
+</style></head><body><main>
+<h1>China credit impulse tracker</h1>
+<p class=sub>Data to Oct 2026 (PBoC release, Nov 2026). Page updated 2026-12-05. Built from PBoC total social financing.</p>
+
+<div class=tiles>
+ <div class=tile><div class=k>Signal (private impulse, 3-month direction)</div>
+  <div class=v><span class="pill big down">FALLING</span></div>
+  <div class=s>3-month change -0.80 pp</div></div>
+ <div class=tile><div class=k>Private credit impulse</div><div class=v>-1.1%</div><div class=s>of GDP, ex-government bonds</div></div>
+ <div class=tile><div class=k>Headline impulse</div><div class=v>-1.9%</div><div class=s>of GDP, total TSF; 3-month change +0.54 pp</div></div>
+</div>
+<p>Private credit is decelerating. In the backtest, all four assets returned less over the next 12 months after a falling signal than after a rising one.
+The level of the impulse stopped leading copper, AUD and KOSPI after 2023; the direction kept working. This is a statistical tilt, not a forecast.</p>
+
+<h2>Impulse</h2>
+<img class=chart src="recent.png" alt="Private and headline credit impulse, last 3 years, with rising months shaded">
+<img class=chart src="impulse_full.png" alt="Private and headline credit impulse since 2013">
+
+<h2>Assets now, and what history says</h2>
+<div class=scroll><table><tr><th>Asset</th><th class=n>Latest</th><th class=n>As of</th><th class=n>12m return</th>
+<th class=n>Avg next 12m after RISING</th><th class=n>after FALLING</th></tr><tr><td>Copper (USD/t)</td><td class=n>14,508</td><td class=n>2026-10-01</td><td class=n>+30.1%</td><td class=n>+9.7%</td><td class=n>+2.0%</td></tr><tr><td>Iron ore (USD/t)</td><td class=n>94</td><td class=n>2026-10-01</td><td class=n>-12.5%</td><td class=n>+6.4%</td><td class=n>-2.5%</td></tr><tr><td>AUD/USD</td><td class=n>0.6621</td><td class=n>2026-11-23</td><td class=n>+2.5%</td><td class=n>-0.4%</td><td class=n>-3.6%</td></tr><tr><td>KOSPI</td><td class=n>5,242</td><td class=n>2026-12-04</td><td class=n>+21.8%</td><td class=n>+16.2%</td><td class=n>+2.6%</td></tr></table></div>
+<p class=note>History: signals 2014-04 to 2025-10, 12-month log returns. Copper and iron ore are IMF monthly averages (about one month behind); AUD is daily; KOSPI is the latest monthly close.</p>
+
+<h2>Signal log</h2>
+<div class=scroll><table><tr><th>Logged</th><th>Data month</th><th>Signal</th><th class=n>Private impulse</th><th class=n>3m chg</th>
+<th class=n>Copper since</th><th class=n>Iron ore since</th><th class=n>AUD/USD since</th><th class=n>KOSPI since</th></tr><tr><td>2026-12-05</td><td>2026-10</td><td><span class='pill down'>FALLING</span></td><td class=n>-1.08</td><td class=n>-0.80</td><td class=n>+0.0%</td><td class=n>+0.0%</td><td class=n>+0.0%</td><td class=n>+0.0%</td></tr></table></div>
+<p class=note>Each row is written once, when that month's data first arrives, and never edited. "Since" = log return from the price on the logged date to now.</p>
+
+<h2>Method</h2>
+<p class=note>Impulse = (TSF flow over the last 12 months minus the 12 months before) / nominal GDP over the last 12 months. Private = RMB loans, FX loans, entrusted and trust loans, undiscounted bankers' acceptances, corporate bonds and equity (excludes government bonds). Sources: PBoC (via its tables, the MOFCOM data centre copy and monthly releases), NBS, FRED, Yahoo Finance.
+Code and full backtest: see the repository README and FINDINGS_v1.md.</p>
+</main></body></html>

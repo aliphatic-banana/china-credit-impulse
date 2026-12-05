@@ -9,7 +9,7 @@ Two versions:
   * ex-govt    = sum of the TSF lines that are private credit: RMB loans, FX loans,
                  entrusted loans, trust loans, undiscounted bankers' acceptances,
                  corporate bonds, non-financial equity. Excludes government bonds
-                 (and the small ABS / write-off items). Consistent from 2015.
+                 (and the small ABS / write-off items). Consistent from 2012.
 
 Data (raw copies saved in ./raw, dated):
   * TSF monthly flows, Jan 2015 - Apr 2026: MOFCOM data centre table of PBoC TSF
@@ -37,7 +37,7 @@ def refresh():
     df = ak.macro_china_social_financing()
     df.to_csv(RAW / f"mofcom_tsf_{today}.csv", index=False)
     r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CHNGDPNQDSMEI", timeout=60)
-    (RAW / f"fred_CHNGDPNQDSMEI_{today}.csv").write_text(r.text)
+    (RAW / "fred_CHNGDPNQDSMEI.csv").write_text(r.text)
 
 def latest(pattern):
     files = sorted(RAW.glob(pattern))
@@ -94,7 +94,7 @@ def extend_with_releases(df):
     for f in sorted(RAW.glob("pboc_releases_*_cumulative.csv")):
         c = pd.read_csv(f)
         c["month"] = pd.PeriodIndex(c["month"], freq="M")
-        c = c.set_index("month").drop(columns=["govt_bonds"], errors="ignore")
+        c = c.set_index("month").drop(columns=["govt_bonds", "source"], errors="ignore")
         year = c.index[0].year
         new = c.index[c.index > df.index.max()]
         if len(new) == 0:
@@ -106,46 +106,45 @@ def extend_with_releases(df):
     return df.sort_index()
 
 # ---------- 2. GDP (RMB 100m, single quarter) ----------
-# NBS figures used for 2023 onwards. Quarters NBS did not print are split from
-# the annual total using the previous year's quarterly shares (marked 'est').
-NBS = {
-    "2023": 1294272,  # revised annual, https://www.stats.gov.cn/english/PressRelease/202412/t20241231_1958128.html
-    "2024": 1348066,  # final annual,   https://www.stats.gov.cn/english/PressRelease/202512/t20251230_1962210.html
-    "2024Q4": 373726, # https://www.stats.gov.cn/english/PressRelease/202502/t20250207_1958578.html
-    "2025": 1401879,  # https://www.stats.gov.cn/english/PressRelease/202601/t20260121_1962363.html
-    "2025Q4": 387911, # same release
-    "2026Q1": 334193, # https://www.stats.gov.cn/english/PressRelease/202604/t20260420_1963362.html
-    "2026Q2": 361511, # https://www.stats.gov.cn/english/PressRelease/202607/t20260717_1964160.html
-    "2026Q3": 375367, # https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html
-}
+# FRED CHNGDPNQDSMEI to 2022Q4, then NBS figures from raw/nbs_gdp.csv (add new
+# quarters there as NBS publishes them). Quarters NBS did not print are split from the
+# annual total using the previous year's quarterly pattern. Quarters after the last
+# published one are projected: same quarter last year x latest y/y nominal growth.
 
-def load_gdp():
-    f = latest("fred_CHNGDPNQDSMEI_*")
-    g = pd.read_csv(f)
+def _split(q, year, total, known_q4=None):
+    ref = pd.Series([q[pd.Period(f"{year-1}Q{i}")] for i in range(1, 5)])
+    if known_q4 is None:
+        sh = ref / ref.sum()
+        return {pd.Period(f"{year}Q{i}"): total * sh.iloc[i-1] for i in range(1, 5)}
+    sh = ref.iloc[:3] / ref.iloc[:3].sum()
+    out = {pd.Period(f"{year}Q{i}"): (total - known_q4) * sh.iloc[i-1] for i in range(1, 4)}
+    out[pd.Period(f"{year}Q4")] = known_q4
+    return out
+
+def load_gdp(until=None):
+    g = pd.read_csv(latest("fred_CHNGDPNQDSMEI*"))
     g.columns = ["date", "gdp"]
     g["q"] = pd.PeriodIndex(pd.to_datetime(g["date"]), freq="Q")
-    q = (g.set_index("q")["gdp"] / 1e8)          # yuan -> RMB 100m
-    q = q[q.index <= pd.Period("2022Q4")]
-    def split(year, total, known_q4=None, ref_year=None):
-        ref = pd.Series(q)[[pd.Period(f"{ref_year}Q{i}") for i in range(1, 5)]]
-        if known_q4 is None:
-            shares = ref / ref.sum()
-            return {pd.Period(f"{year}Q{i}"): total * shares.iloc[i-1] for i in range(1, 5)}
-        rest = total - known_q4
-        s = ref.iloc[:3] / ref.iloc[:3].sum()
-        out = {pd.Period(f"{year}Q{i}"): rest * s.iloc[i-1] for i in range(1, 4)}
-        out[pd.Period(f"{year}Q4")] = known_q4
-        return out
-    q = q.to_dict()
-    q.update(split(2023, NBS["2023"], ref_year=2022))
-    q.update(split(2024, NBS["2024"], NBS["2024Q4"], ref_year=2023))
-    q.update(split(2025, NBS["2025"], NBS["2025Q4"], ref_year=2024))
-    for k in ("2026Q1", "2026Q2", "2026Q3"):
-        q[pd.Period(k)] = NBS[k]
-    # 2026Q4 not yet published: estimate = 2025Q4 x (2026Q3 / 2025Q3). Only affects Oct-Dec 2026.
-    q[pd.Period("2026Q4")] = q[pd.Period("2025Q4")] * q[pd.Period("2026Q3")] / q[pd.Period("2025Q3")]
+    q = (g.set_index("q")["gdp"] / 1e8)
+    q = q[q.index <= pd.Period("2022Q4")].to_dict()
+    nbs = pd.read_csv(RAW / "nbs_gdp.csv", dtype={"period": str}).set_index("period")["gdp_100m_yuan"]
+    annual = {int(k): v for k, v in nbs.items() if "Q" not in k}
+    quarters = {pd.Period(k): v for k, v in nbs.items() if "Q" in k}
+    for y in sorted(annual):
+        if y <= 2022:
+            continue
+        given = {k: v for k, v in quarters.items() if k.year == y}
+        if len(given) == 4:
+            q.update(given)
+        else:
+            q.update(_split(q, y, annual[y], given.get(pd.Period(f"{y}Q4"))))
+    q.update(quarters)
     q = pd.Series(q).sort_index()
-    # monthly = quarter / 3
+    until = pd.Period(until or (dt.date.today()), freq="Q")
+    growth = q.iloc[-1] / q[q.index[-1] - 4]
+    while q.index[-1] < until:
+        nxt = q.index[-1] + 1
+        q[nxt] = q[nxt - 4] * growth
     m = {}
     for per, v in q.items():
         for mo in pd.period_range(per.start_time, per.end_time, freq="M"):
@@ -162,7 +161,7 @@ def main():
     if "--refresh" in sys.argv:
         refresh()
     tsf = load_tsf()
-    gdp_m = load_gdp()
+    gdp_m = load_gdp(until=str(tsf.index.max()))
     out = pd.DataFrame({
         "tsf_total_flow": tsf["total"],
         "tsf_ex_govt_flow": tsf["ex_govt"],
@@ -201,7 +200,7 @@ def chart(out):
     for s in ("left", "bottom"): ax.spines[s].set_color(GRID)
     ax.tick_params(colors=INK2)
     ax.legend(frameon=False, loc="upper left", fontsize=9)
-    fig.text(0.01, 0.01, "Source: PBoC TSF via MOFCOM data centre (2015-Apr 2026) and PBoC monthly releases (May-Oct 2026); GDP: FRED/OECD to 2022, NBS 2023-26.\n"
+    fig.text(0.01, 0.01, f"Source: PBoC TSF (tables 2012-14, MOFCOM copy 2015-Apr 2026, monthly releases after); GDP: FRED/OECD to 2022, NBS after. Data to {d.index[-1]:%b %Y}.\n"
              "Headline starts Dec 2020 (government bonds fully in TSF from 2019).", fontsize=7, color=INK2)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(HERE / "credit_impulse_v0.png")

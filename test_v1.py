@@ -20,7 +20,7 @@ WIN = 36         # rolling window, months
 COLORS = {"Copper": "#257de0", "Iron ore": "#f47230", "AUD/USD": "#00b894", "KOSPI": "#6a4ce2"}
 
 def yahoo(code):
-    j = json.loads(latest(f"yahoo_{code}_monthly_*").read_text())["chart"]["result"][0]
+    j = json.loads(latest(f"yahoo_{code}_monthly*").read_text())["chart"]["result"][0]
     tz = dt.timezone(dt.timedelta(hours=9 if code == "KS11" else -5))
     idx = [pd.Period(dt.datetime.fromtimestamp(t, tz).date(), freq="M") for t in j["timestamp"]]
     return pd.Series(j["indicators"]["quote"][0]["close"], index=idx, dtype=float).dropna().groupby(level=0).last()
