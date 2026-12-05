@@ -67,9 +67,12 @@ def yahoo_series(code):
     idx = pd.to_datetime(j["timestamp"], unit="s")
     return pd.Series(j["indicators"]["quote"][0]["close"], index=idx, dtype=float).dropna()
 
+def price_series():
+    return {"copper": daily_or_monthly_fred("PCOPPUSDM"), "iron_ore": daily_or_monthly_fred("PIORECRUSDM"),
+            "audusd": daily_or_monthly_fred("DEXUSAL"), "kospi": yahoo_series("KS11")}
+
 def latest_prices():
-    s = {"copper": daily_or_monthly_fred("PCOPPUSDM"), "iron_ore": daily_or_monthly_fred("PIORECRUSDM"),
-         "audusd": daily_or_monthly_fred("DEXUSAL"), "kospi": yahoo_series("KS11")}
+    s = price_series()
     out = {}
     for k, v in s.items():
         last_date, last = v.index[-1], v.iloc[-1]
@@ -168,31 +171,49 @@ def fmt(v, nd=1, sign=True):
         return "–"
     return f"{v:+.{nd}f}" if sign else f"{v:,.{nd}f}"
 
-def write_page(sig, prices, hist, marked, warnings, today):
+def write_page(sig, prices, hist, marked, warnings, today, an):
     DOCS.mkdir(exist_ok=True)
     m = sig["data_month"]
     pub = (m + 1).strftime("%b %Y")
     rising = sig["signal"] == "RISING"
+    L, D, S = an["link"], an["direction"], an["live"]
+    def pill(st):
+        cls = {"Holding": "up", "Weak": "mid", "Broken": "down"}[st]
+        return f"<span class='pill {cls}'>{st}</span>"
     rows_assets = "".join(
         f"<tr><td>{ASSETS[k]}</td><td class=n>{prices[k]['price']:,.{4 if k == 'audusd' else 0}f}</td>"
-        f"<td class=n>{prices[k]['date']}</td><td class=n>{fmt(prices[k]['ret_12m'])}%</td>"
-        f"<td class=n>{fmt(hist[k]['rising'])}%</td><td class=n>{fmt(hist[k]['falling'])}%</td></tr>"
+        f"<td class=n>{fmt(prices[k]['ret_12m'])}%</td>"
+        f"<td class=n>{fmt(D[k]['pre']['rising'])}% / {fmt(D[k]['pre']['falling'])}%</td>"
+        f"<td class=n>{fmt(D[k]['post']['rising'])}% / {fmt(D[k]['post']['falling'])}%</td>"
+        f"<td>{pill(L[k]['status'])}</td></tr>"
         for k in ASSETS)
+    rows_link = "".join(
+        f"<tr><td>{ASSETS[k].split(' (')[0]}</td><td class=n>{L[k]['corr_pre']:+.2f}</td><td class=n>{L[k]['corr_post']:+.2f}</td>"
+        f"<td class=n>{L[k]['roll_now']:+.2f}</td><td>{pill(L[k]['status'])}</td></tr>" for k in ASSETS)
+    def live_cell(k):
+        s = S[k]
+        if s["scored"] == 0:
+            return f"none scored yet (first on {s['next_due']})" if s["next_due"] else "none yet"
+        return f"{s['right']} of {s['scored']} right"
+    rows_score = "".join(
+        f"<tr><td>{ASSETS[k].split(' (')[0]}</td><td class=n>{100 * D[k]['pre']['hit']:.0f}%</td>"
+        f"<td class=n>{100 * D[k]['post']['hit']:.0f}%</td><td class=n>{D[k]['post']['spread']:+.1f} pp</td>"
+        f"<td>{live_cell(k)}</td></tr>" for k in ASSETS)
+    d0 = next(iter(D.values()))
     rows_log = "".join(
         f"<tr><td>{html.escape(r['logged_on'])}</td><td>{html.escape(r['data_month'])}</td>"
         f"<td><span class='pill {'up' if r['signal'] == 'RISING' else 'down'}'>{html.escape(r['signal'])}</span></td>"
         f"<td class=n>{float(r['private_impulse']):+.2f}</td><td class=n>{html.escape(r['private_3m_change'])}</td>"
         + "".join(f"<td class=n>{fmt(perf[k])}%</td>" for k in ASSETS) + "</tr>"
         for r, perf in reversed(marked))
-    h0 = next(iter(hist.values()))
     warn = ("<p class=warn>Some downloads failed on the last run; older data kept: "
             + html.escape("; ".join(warnings)) + "</p>") if warnings else ""
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>China Credit Impulse Tracker</title>
 <style>
-:root{{--bg:#fff;--fg:#191919;--mut:#666;--line:#e6e6e6;--card:#fafafa;--up:#1a6fd1;--upbg:#e3f0fc;--dn:#555;--dnbg:#eee}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#151515;--fg:#eee;--mut:#9c9c9c;--line:#333;--card:#1d1d1d;--up:#6fb0ff;--upbg:#13304f;--dn:#ccc;--dnbg:#2a2a2a}}
+:root{{--bg:#fff;--fg:#191919;--mut:#666;--line:#e6e6e6;--card:#fafafa;--up:#1a6fd1;--upbg:#e3f0fc;--dn:#555;--dnbg:#eee;--mid:#8a5a00;--midbg:#fbf0dc}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#151515;--fg:#eee;--mut:#9c9c9c;--line:#333;--card:#1d1d1d;--up:#6fb0ff;--upbg:#13304f;--dn:#ccc;--dnbg:#2a2a2a;--mid:#f0c060;--midbg:#3a2f18}}
 img.chart{{background:#fff;border-radius:6px}}}}
 body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}}
 main{{max-width:980px;margin:0 auto;padding:24px 16px 64px}}
@@ -202,7 +223,7 @@ h1{{font-size:28px;margin:0 0 4px}} h2{{font-size:19px;margin:36px 0 8px}}
 .tile{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}}
 .tile .k{{color:var(--mut);font-size:13px}} .tile .v{{font-size:28px;font-weight:600}} .tile .s{{color:var(--mut);font-size:13px}}
 .pill{{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px}}
-.up{{color:var(--up);background:var(--upbg)}} .down{{color:var(--dn);background:var(--dnbg)}}
+.up{{color:var(--up);background:var(--upbg)}} .down{{color:var(--dn);background:var(--dnbg)}} .mid{{color:var(--mid);background:var(--midbg)}}
 .big.pill{{font-size:22px;padding:4px 14px}}
 table{{border-collapse:collapse;width:100%;font-size:14px}} th,td{{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}}
 th{{color:var(--mut);font-weight:500}} td.n,th.n{{text-align:right;font-variant-numeric:tabular-nums}}
@@ -211,7 +232,7 @@ th{{color:var(--mut);font-weight:500}} td.n,th.n{{text-align:right;font-variant-
 a{{color:var(--up)}}
 </style></head><body><main>
 <h1>China credit impulse tracker</h1>
-<p class=sub>Data to {m.strftime('%b %Y')} (PBoC release, {pub}). Page updated {today}. Built from PBoC total social financing.</p>
+<p class=sub>Does China's credit cycle still move copper, iron ore, AUD and KOSPI? This page rebuilds China's credit impulse from PBoC total social financing, turns it into a signal, and checks that signal against the four assets every month. Data to {m.strftime('%b %Y')} (PBoC release, {pub}). Page updated {today}.</p>
 {warn}
 <div class=tiles>
  <div class=tile><div class=k>Signal (private impulse, 3-month direction)</div>
@@ -220,17 +241,28 @@ a{{color:var(--up)}}
  <div class=tile><div class=k>Private credit impulse</div><div class=v>{sig['private']:+.1f}%</div><div class=s>of GDP, ex-government bonds</div></div>
  <div class=tile><div class=k>Headline impulse</div><div class=v>{sig['headline']:+.1f}%</div><div class=s>of GDP, total TSF; 3-month change {sig['headline_3m']:+.2f} pp</div></div>
 </div>
-<p>{'Private credit is accelerating. In the backtest, all four assets returned more over the next 12 months after a rising signal.' if rising else 'Private credit is decelerating. In the backtest, all four assets returned less over the next 12 months after a falling signal than after a rising one.'}
+<p>{'Private credit is accelerating. In the backtest, all four assets returned more over the next 12 months after a rising signal than after a falling one.' if rising else 'Private credit is decelerating. In the backtest, all four assets returned less over the next 12 months after a falling signal than after a rising one.'}
 The level of the impulse stopped leading copper, AUD and KOSPI after 2023; the direction kept working. This is a statistical tilt, not a forecast.</p>
 
-<h2>Impulse</h2>
+<h2>What the signal means for each asset</h2>
+<div class=scroll><table><tr><th>Asset</th><th class=n>Latest</th><th class=n>12m return</th>
+<th class=n>Next 12m after rising / falling, 2014-22</th><th class=n>Same, since 2023</th><th>Level link now</th></tr>{rows_assets}</table></div>
+<p class=note>Returns are 12-month log returns, averaged over every month the signal was rising or falling (signals {d0['pre']['start']} to {d0['post']['end']}). "Level link now" is the rolling 36-month correlation at a 9-month lead: Holding = 0.3 or more, Weak = 0 to 0.3, Broken = below 0. Copper and iron ore are IMF monthly averages (about one month behind); AUD is daily; KOSPI is the latest monthly close.</p>
+
+<h2>Does the impulse still lead the assets?</h2>
+<p>Each panel pushes the private impulse forward 9 months, so if it leads, the orange line should run ahead of the blue one. The dashed part is the impulse already published, showing where it points for the next 9 months.</p>
+<img class=chart src="assets_overlay.png" alt="Private credit impulse, 9 months earlier, against the 12-month return of copper, iron ore, AUD and KOSPI">
+<img class=chart src="rolling_corr.png" alt="Rolling 36-month correlation between the impulse and each asset">
+<div class=scroll><table><tr><th>Asset</th><th class=n>Correlation 2014-22</th><th class=n>Since 2023</th><th class=n>Rolling 36m now</th><th>Status</th></tr>{rows_link}</table></div>
+<p class=note>Correlation between the private impulse and the asset's 12-month return 9 months later. The 9-month lead was fixed in advance from the literature, not fitted.</p>
+
+<h2>Scorecard</h2>
+<div class=scroll><table><tr><th>Asset</th><th class=n>Hit rate 2014-22</th><th class=n>Hit rate since 2023</th><th class=n>Rising minus falling, since 2023</th><th>Live calls</th></tr>{rows_score}</table></div>
+<p class=note>Hit rate = share of months where the asset's next-12-month return had the same sign as the signal (rising = up, falling = down). The backtest columns use the data the signal was found on, so they are not out-of-sample. Live calls are the ones in the signal log below, each scored once 12 months have passed. That is the real test.</p>
+
+<h2>The impulse</h2>
 <img class=chart src="recent.png" alt="Private and headline credit impulse, last 3 years, with rising months shaded">
 <img class=chart src="impulse_full.png" alt="Private and headline credit impulse since 2013">
-
-<h2>Assets now, and what history says</h2>
-<div class=scroll><table><tr><th>Asset</th><th class=n>Latest</th><th class=n>As of</th><th class=n>12m return</th>
-<th class=n>Avg next 12m after RISING</th><th class=n>after FALLING</th></tr>{rows_assets}</table></div>
-<p class=note>History: signals {h0['start']} to {h0['end']}, 12-month log returns. Copper and iron ore are IMF monthly averages (about one month behind); AUD is daily; KOSPI is the latest monthly close.</p>
 
 <h2>Signal log</h2>
 <div class=scroll><table><tr><th>Logged</th><th>Data month</th><th>Signal</th><th class=n>Private impulse</th><th class=n>3m chg</th>
@@ -243,7 +275,7 @@ Code and full backtest: see the repository README and FINDINGS_v1.md.</p>
 </main></body></html>"""
     (DOCS / "index.html").write_text(page)
     (DOCS / "data.json").write_text(json.dumps(dict(signal={**sig, "data_month": str(m)}, prices=prices,
-                                                     history=hist, updated=today), indent=1))
+                                                     history=hist, analysis=an, updated=today), indent=1))
 
 def main():
     today = dt.date.today().isoformat()
@@ -259,7 +291,9 @@ def main():
     DOCS.mkdir(exist_ok=True)
     recent_chart(ci, DOCS / "recent.png")
     (DOCS / "impulse_full.png").write_bytes((HERE / "credit_impulse_v0.png").read_bytes())
-    write_page(sig, prices, hist, mark_log(log, prices), warnings, today)
+    import asset_analysis
+    an = asset_analysis.run(DOCS, log, price_series(), today)
+    write_page(sig, prices, hist, mark_log(log, prices), warnings, today, an)
     print(f"data {sig['data_month']} | signal {sig['signal']} | private {sig['private']:+.2f} "
           f"(3m {sig['private_3m']:+.2f}) | headline {sig['headline']:+.2f} | log row added: {added}")
     for w in warnings:

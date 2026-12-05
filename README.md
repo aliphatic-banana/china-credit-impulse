@@ -2,6 +2,8 @@
 
 A live tracker of China's credit impulse, built from PBoC total social financing (TSF) data. It is backed by a backtest of how well the impulse leads copper, iron ore, AUD/USD and the KOSPI.
 
+**What it does:** tests whether China's credit cycle still moves copper, iron ore, AUD/USD and the KOSPI, and keeps checking that every month. Each run updates the signal, a per-asset table of what history says after a rising or falling signal, whether the impulse still leads each asset (correlations, overlay charts), and a scorecard of live calls (`asset_analysis.py`).
+
 **Live page:** `docs/index.html` (published with GitHub Pages once the repo is public). **Signal log:** [signal_log.csv](signal_log.csv). Each row is written once, when that month's data arrives, and never edited.
 
 ## How the tracker runs
