@@ -22,7 +22,7 @@ th{color:var(--mut);font-weight:500} td.n,th.n{text-align:right;font-variant-num
 a{color:var(--up)}
 </style></head><body><main>
 <h1>China credit impulse tracker</h1>
-<p class=sub>Does China's credit cycle still move copper, iron ore, AUD and KOSPI? This page rebuilds China's credit impulse from PBoC total social financing, turns it into a signal, and checks that signal against the four assets every month. Data to Oct 2026 (PBoC release, Nov 2026). Page updated 2026-12-05.</p>
+<p class=sub>Does China's credit cycle still move copper, iron ore, AUD and KOSPI? This page rebuilds China's credit impulse from PBoC total social financing, turns it into a signal, and checks that signal against the four assets every month. Data to Oct 2026 (PBoC release, Nov 2026). Page updated 2026-12-07.</p>
 
 <div class=tiles>
  <div class=tile><div class=k>Signal (private impulse, 3-month direction)</div>
@@ -36,7 +36,7 @@ The level of the impulse stopped leading copper, AUD and KOSPI after 2023; the d
 
 <h2>What the signal means for each asset</h2>
 <div class=scroll><table><tr><th>Asset</th><th class=n>Latest</th><th class=n>12m return</th>
-<th class=n>Next 12m after rising / falling, 2014-22</th><th class=n>Same, since 2023</th><th>Level link now</th></tr><tr><td>Copper (USD/t)</td><td class=n>14,508</td><td class=n>+30.1%</td><td class=n>+6.6% / -1.2%</td><td class=n>+20.6% / +10.8%</td><td><span class='pill down'>Broken</span></td></tr><tr><td>Iron ore (USD/t)</td><td class=n>94</td><td class=n>-12.5%</td><td class=n>+8.8% / -0.7%</td><td class=n>-2.1% / -7.6%</td><td><span class='pill up'>Holding</span></td></tr><tr><td>AUD/USD</td><td class=n>0.6621</td><td class=n>+2.5%</td><td class=n>-1.5% / -5.0%</td><td class=n>+3.2% / +0.3%</td><td><span class='pill mid'>Weak</span></td></tr><tr><td>KOSPI</td><td class=n>5,242</td><td class=n>+21.8%</td><td class=n>+7.9% / -3.5%</td><td class=n>+42.2% / +19.1%</td><td><span class='pill mid'>Weak</span></td></tr></table></div>
+<th class=n>Next 12m after rising / falling, 2014-22</th><th class=n>Same, since 2023</th><th>Level link now</th></tr><tr><td>Copper (USD/t)</td><td class=n>14,508</td><td class=n>+30.1%</td><td class=n>+6.6% / -1.2%</td><td class=n>+20.6% / +10.8%</td><td><span class='pill down'>Broken</span></td></tr><tr><td>Iron ore (USD/t)</td><td class=n>94</td><td class=n>-12.5%</td><td class=n>+8.8% / -0.7%</td><td class=n>-2.1% / -7.6%</td><td><span class='pill up'>Holding</span></td></tr><tr><td>AUD/USD</td><td class=n>0.6621</td><td class=n>+2.5%</td><td class=n>-1.5% / -5.0%</td><td class=n>+3.2% / +0.3%</td><td><span class='pill mid'>Weak</span></td></tr><tr><td>KOSPI</td><td class=n>5,224</td><td class=n>+21.5%</td><td class=n>+7.9% / -3.5%</td><td class=n>+42.2% / +19.1%</td><td><span class='pill mid'>Weak</span></td></tr></table></div>
 <p class=note>Returns are 12-month log returns, averaged over every month the signal was rising or falling (signals 2014-04 to 2025-10). "Level link now" is the rolling 36-month correlation at a 9-month lead: Holding = 0.3 or more, Weak = 0 to 0.3, Broken = below 0. Copper and iron ore are IMF monthly averages (about one month behind); AUD is daily; KOSPI is the latest monthly close.</p>
 
 <h2>Does the impulse still lead the assets?</h2>
@@ -56,7 +56,7 @@ The level of the impulse stopped leading copper, AUD and KOSPI after 2023; the d
 
 <h2>Signal log</h2>
 <div class=scroll><table><tr><th>Logged</th><th>Data month</th><th>Signal</th><th class=n>Private impulse</th><th class=n>3m chg</th>
-<th class=n>Copper since</th><th class=n>Iron ore since</th><th class=n>AUD/USD since</th><th class=n>KOSPI since</th></tr><tr><td>2026-12-05</td><td>2026-10</td><td><span class='pill down'>FALLING</span></td><td class=n>-1.08</td><td class=n>-0.80</td><td class=n>+0.0%</td><td class=n>+0.0%</td><td class=n>+0.0%</td><td class=n>+0.0%</td></tr></table></div>
+<th class=n>Copper since</th><th class=n>Iron ore since</th><th class=n>AUD/USD since</th><th class=n>KOSPI since</th></tr><tr><td>2026-12-05</td><td>2026-10</td><td><span class='pill down'>FALLING</span></td><td class=n>-1.08</td><td class=n>-0.80</td><td class=n>+0.0%</td><td class=n>+0.0%</td><td class=n>+0.0%</td><td class=n>-0.3%</td></tr></table></div>
 <p class=note>Each row is written once, when that month's data first arrives, and never edited. "Since" = log return from the price on the logged date to now.</p>
 
 <h2>Method</h2>
