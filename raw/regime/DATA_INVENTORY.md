@@ -6,13 +6,21 @@ Units: 亿元 (RMB 100m) unless stated. "VERIFY" in a file = figure not yet chec
 ## Axis 1: what government borrowing pays for
 | File | What | Coverage | Source | Status |
 |---|---|---|---|---|
-| local_bonds_annual.csv | Local bond issuance: new (general/special), refinancing, 2015-19 swap bonds, maturities repaid and how much by refinancing bonds | 2015-2025 yearly, 2026 Jan-Oct, Oct 2026 | MoF releases as republished by Xinhua/CNS/CSJ/Guangming/NDRC (URL per row) | Partial. 2015, 2016, 2018, 2024 need checking; some years lack maturities |
+| local_bonds_monthly.csv | Monthly flows: total, new (general/special), refinancing (general/special), maturities repaid, of which by refinancing bonds, and swap_refinancing = refinancing minus maturities repaid by refinancing | Nov 2017 to Oct 2026 (108 months) | MoF Budget Dept monthly releases (yss.mof.gov.cn archive, 87 releases), MoF Debt Office and China News Service reposts for Oct 2025 onward, NDRC reposts for late 2022 to early 2023; URL per row | See gaps below |
+| local_bonds_ytd.csv | Same fields, year-to-date as published | Same | Same | Same |
+| local_bonds_annual.csv | Yearly totals, plus the 2015-19 swap bonds | 2015-2025, 2026 Jan-Oct | MoF releases; URL per row | 2015-16 totals and new bonds still to verify; 2018 swap vs refinancing split to verify |
+| sources/local_bond_release_texts.json | Verbatim text of every release parsed, so any number can be re-checked offline | | | |
 
-Swap refinancing estimate = refinancing issuance minus maturities repaid by refinancing bonds. Checks out: 2023 ≈ 1.39tn (the special refinancing round), 2025 ≈ 2.3tn, 2026 Jan-Oct ≈ 2.07tn (the 2tn/yr swap quota).
+How the monthly table was built: each release gives the month and the year to date. Where a month was missing, it is the difference of two year-to-date figures (listed in `derived_fields`). "Maturities repaid by refinancing bonds" is only published year to date, so its monthly value is always a difference.
 
-**Gap: monthly history.** The MoF publishes monthly releases, but mof.gov.cn blocks overseas visitors, and cninfo's bond-level API now needs a token. Options:
-1. Export from CEIC or Wind (NUS library terminals): fastest.
-2. Collect each monthly release from republished news (about 100 pages since 2018).
+Checks: the months add up to the published December year-to-date totals for 2019-2025 (within 1-16 of 100 million yuan of rounding; 2019 new bonds are 16 off because the Dec 2019 release has decimals). The Oct 2025 and Mar 2026 figures were read by a web tool rather than downloaded, and they agree with the neighbouring year-to-date totals.
+
+Reading notes:
+- 2017-2019 "refinancing" = swap bonds plus refinancing bonds (the releases do not split them). In 2018 Jan-Apr it was all swap/refinancing.
+- swap_refinancing goes negative in some months because refinancing bonds are often issued a month before the debt they repay. Use quarterly or rolling 12-month sums (as planned for Axis 1).
+- The hidden-debt swap shows up clearly: Oct-Nov 2023 (special refinancing round, about 1.3tn) and Nov 2024 onward (2tn a year).
+
+Gaps: Jan-Feb 2018 (only the two months together: 285, all swap), Oct and Nov 2022 (only the two together: total 9276), 2018 general/special split of new bonds for most months, refinancing general/special split for 2026 Jan-Feb and Apr-Jun, maturities for Apr-May 2026 (the reposts left them out).
 
 The split of new special bonds into project bonds vs "special new special bonds" (land buybacks, arrears) is only in broker research (2026 Jan-Oct: about 2.7tn project vs 1.2tn special, per Yicai, citing 企业预警通).
 
