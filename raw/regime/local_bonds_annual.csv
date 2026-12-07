@@ -1,0 +1,14 @@
+period,total,new_total,new_general,new_special,refinancing_total,refinancing_general,refinancing_special,swap_bonds_2015_19,maturities_repaid,maturities_repaid_by_refinancing,status,source
+2015,38351,,,,,,,32000,,,"VERIFY: total and new split from memory; swap = MoF quota 3.2tn (people.com.cn)",http://money.people.com.cn/n1/2018/0105/c42877-29746637.html
+2016,60458,11698,,,,,,48700,,,"VERIFY: total and new from memory; swap 4.87tn per people.com.cn",http://money.people.com.cn/n1/2018/0105/c42877-29746637.html
+2017,43581,15898,,,,,,27683,,,MoF via Xinhua,https://www.xinhuanet.com/politics/2018-01/18/c_1122275476.htm
+2018,41652,21705,,,6817,,,13130,,,"VERIFY: all from memory; Jan-Jul 2018 swap 11159 new 7941 refi 2577 per chyxx",https://www.chyxx.com/industry/201904/732010.html
+2019,43624,30561,9074,21487,11484,,,1579,,,MoF via China News Service,https://www.chinanews.com/cj/2020/01-03/9050293.shtml
+2020,64438,45525,9506,36019,18913,13527,5386,,20757,18108,MoF via China Securities Journal,https://www.cs.com.cn/gppd/zqxw/202101/t20210128_6135248.html
+2021,74898,43709,7865,35844,31189,17804,13385,,,,MoF via NDRC (maturities not in source),https://www.ndrc.gov.cn/fggz/fgzh/gnjjjc/czsz/202202/t20220221_1315965.html
+2022,73676,47566,7182,40384,26110,15178,10932,,27758,23910,MoF via Guangming,https://m.gmw.cn/baijia/2023-01/29/1303266609.html
+2023,93374,46571,7016,39555,46803,26458,20345,,36658,32918,MoF via China News Service,https://www.chinanews.com.cn/cj/2024/01-30/10155240.shtml
+2024,,47193,,,,,,,,,"New bonds = Yicai estimate from Jan-Nov 46740 + Dec 453; rest VERIFY (Jan-Oct: new 45689, refi 28193, maturities 28094 of which refi 24092)",https://www.yicai.com/news/102444861.html
+2025,103100,53800,,,49300,,,,30300,26200,MoF via ifeng (rounded to 0.01tn),https://i.ifeng.com/c/8qMbpX0Fzg7
+2026-01..10,94720,45777,6866,38911,48943,16380,32563,,32770,28243,MoF via cnfin (Xinhua),https://www.cnfin.com/zs-lb/detail/20261127/4501414_1.html
+2026-10,6638,3484,204,3280,3154,1401,1753,,2994,,MoF via cnfin (Xinhua),https://www.cnfin.com/zs-lb/detail/20261127/4501414_1.html
