@@ -231,6 +231,7 @@ th{{color:var(--mut);font-weight:500}} td.n,th.n{{text-align:right;font-variant-
 .note{{color:var(--mut);font-size:13px}} .warn{{color:#b45309;font-size:13px}}
 a{{color:var(--up)}}
 </style></head><body><main>
+<p class=note><a href="index.html">&larr; China credit regime tracker</a></p>
 <h1>China credit impulse tracker</h1>
 <p class=sub>Does China's credit cycle still move copper, iron ore, AUD and KOSPI? This page rebuilds China's credit impulse from PBoC total social financing, turns it into a signal, and checks that signal against the four assets every month. Data to {m.strftime('%b %Y')} (PBoC release, {pub}). Page updated {today}.</p>
 {warn}
@@ -273,7 +274,7 @@ The level of the impulse stopped leading copper, AUD and KOSPI after 2023; the d
 <p class=note>Impulse = (TSF flow over the last 12 months minus the 12 months before) / nominal GDP over the last 12 months. Private = RMB loans, FX loans, entrusted and trust loans, undiscounted bankers' acceptances, corporate bonds and equity (excludes government bonds). Sources: PBoC (via its tables, the MOFCOM data centre copy and monthly releases), NBS, FRED, Yahoo Finance.
 Code and full backtest: see the repository README and FINDINGS_v1.md.</p>
 </main></body></html>"""
-    (DOCS / "index.html").write_text(page)
+    (DOCS / "impulse.html").write_text(page)  # index.html is the regime page (regime/build_page.py)
     (DOCS / "data.json").write_text(json.dumps(dict(signal={**sig, "data_month": str(m)}, prices=prices,
                                                      history=hist, analysis=an, updated=today), indent=1))
 

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>China Credit Impulse Tracker</title>
+<style>
+:root{--bg:#fff;--fg:#191919;--mut:#666;--line:#e6e6e6;--card:#fafafa;--up:#1a6fd1;--upbg:#e3f0fc;--dn:#555;--dnbg:#eee;--mid:#8a5a00;--midbg:#fbf0dc}
+@media (prefers-color-scheme:dark){:root{--bg:#151515;--fg:#eee;--mut:#9c9c9c;--line:#333;--card:#1d1d1d;--up:#6fb0ff;--upbg:#13304f;--dn:#ccc;--dnbg:#2a2a2a;--mid:#f0c060;--midbg:#3a2f18}
+img.chart{background:#fff;border-radius:6px}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;margin:0 0 4px} h2{font-size:19px;margin:36px 0 8px}
+.sub{color:var(--mut);margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .k{color:var(--mut);font-size:13px} .tile .v{font-size:28px;font-weight:600} .tile .s{color:var(--mut);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.up{color:var(--up);background:var(--upbg)} .down{color:var(--dn);background:var(--dnbg)} .mid{color:var(--mid);background:var(--midbg)}
+.big.pill{font-size:22px;padding:4px 14px}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:500} td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto} img.chart{width:100%;height:auto;margin-top:8px}
+.note{color:var(--mut);font-size:13px} .warn{color:#b45309;font-size:13px}
+a{color:var(--up)}
+</style></head><body><main>
+<p class=note><a href="index.html">&larr; China credit regime tracker</a></p>
+<h1>China credit impulse tracker</h1>
+<p class=sub>Does China's credit cycle still move copper, iron ore, AUD and KOSPI? This page rebuilds China's credit impulse from PBoC total social financing, turns it into a signal, and checks that signal against the four assets every month. Data to Oct 2026 (PBoC release, Nov 2026). Page updated 2026-12-09.</p>
+
+<div class=tiles>
+ <div class=tile><div class=k>Signal (private impulse, 3-month direction)</div>
+  <div class=v><span class="pill big down">FALLING</span></div>
+  <div class=s>3-month change -0.80 pp</div></div>
+ <div class=tile><div class=k>Private credit impulse</div><div class=v>-1.1%</div><div class=s>of GDP, ex-government bonds</div></div>
+ <div class=tile><div class=k>Headline impulse</div><div class=v>-1.9%</div><div class=s>of GDP, total TSF; 3-month change +0.54 pp</div></div>
+</div>
+<p>Private credit is decelerating. In the backtest, all four assets returned less over the next 12 months after a falling signal than after a rising one.
+The level of the impulse stopped leading copper, AUD and KOSPI after 2023; the direction kept working. This is a statistical tilt, not a forecast.</p>
+
+<h2>What the signal means for each asset</h2>
+<div class=scroll><table><tr><th>Asset</th><th class=n>Latest</th><th class=n>12m return</th>
+<th class=n>Next 12m after rising / falling, 2014-22</th><th class=n>Same, since 2023</th><th>Level link now</th></tr><tr><td>Copper (USD/t)</td><td class=n>14,508</td><td class=n>+30.1%</td><td class=n>+6.6% / -1.2%</td><td class=n>+20.6% / +10.8%</td><td><span class='pill down'>Broken</span></td></tr><tr><td>Iron ore (USD/t)</td><td class=n>94</td><td class=n>-12.5%</td><td class=n>+8.8% / -0.7%</td><td class=n>-2.1% / -7.6%</td><td><span class='pill up'>Holding</span></td></tr><tr><td>AUD/USD</td><td class=n>0.6621</td><td class=n>+2.5%</td><td class=n>-1.5% / -5.0%</td><td class=n>+3.2% / +0.3%</td><td><span class='pill mid'>Weak</span></td></tr><tr><td>KOSPI</td><td class=n>5,224</td><td class=n>+21.5%</td><td class=n>+7.9% / -3.5%</td><td class=n>+42.2% / +19.1%</td><td><span class='pill mid'>Weak</span></td></tr></table></div>
+<p class=note>Returns are 12-month log returns, averaged over every month the signal was rising or falling (signals 2014-04 to 2025-10). "Level link now" is the rolling 36-month correlation at a 9-month lead: Holding = 0.3 or more, Weak = 0 to 0.3, Broken = below 0. Copper and iron ore are IMF monthly averages (about one month behind); AUD is daily; KOSPI is the latest monthly close.</p>
+
+<h2>Does the impulse still lead the assets?</h2>
+<p>Each panel pushes the private impulse forward 9 months, so if it leads, the orange line should run ahead of the blue one. The dashed part is the impulse already published, showing where it points for the next 9 months.</p>
+<img class=chart src="assets_overlay.png" alt="Private credit impulse, 9 months earlier, against the 12-month return of copper, iron ore, AUD and KOSPI">
+<img class=chart src="rolling_corr.png" alt="Rolling 36-month correlation between the impulse and each asset">
+<div class=scroll><table><tr><th>Asset</th><th class=n>Correlation 2014-22</th><th class=n>Since 2023</th><th class=n>Rolling 36m now</th><th>Status</th></tr><tr><td>Copper</td><td class=n>+0.83</td><td class=n>-0.37</td><td class=n>-0.14</td><td><span class='pill down'>Broken</span></td></tr><tr><td>Iron ore</td><td class=n>+0.48</td><td class=n>+0.34</td><td class=n>+0.55</td><td><span class='pill up'>Holding</span></td></tr><tr><td>AUD/USD</td><td class=n>+0.70</td><td class=n>-0.25</td><td class=n>+0.05</td><td><span class='pill mid'>Weak</span></td></tr><tr><td>KOSPI</td><td class=n>+0.74</td><td class=n>-0.20</td><td class=n>+0.00</td><td><span class='pill mid'>Weak</span></td></tr></table></div>
+<p class=note>Correlation between the private impulse and the asset's 12-month return 9 months later. The 9-month lead was fixed in advance from the literature, not fitted.</p>
+
+<h2>Scorecard</h2>
+<div class=scroll><table><tr><th>Asset</th><th class=n>Hit rate 2014-22</th><th class=n>Hit rate since 2023</th><th class=n>Rising minus falling, since 2023</th><th>Live calls</th></tr><tr><td>Copper</td><td class=n>63%</td><td class=n>56%</td><td class=n>+9.8 pp</td><td>none scored yet (first on 2027-12-05)</td></tr><tr><td>Iron ore</td><td class=n>53%</td><td class=n>62%</td><td class=n>+5.5 pp</td><td>none scored yet (first on 2027-12-05)</td></tr><tr><td>AUD/USD</td><td class=n>59%</td><td class=n>57%</td><td class=n>+2.9 pp</td><td>none scored yet (first on 2027-12-05)</td></tr><tr><td>KOSPI</td><td class=n>58%</td><td class=n>58%</td><td class=n>+23.1 pp</td><td>none scored yet (first on 2027-12-05)</td></tr></table></div>
+<p class=note>Hit rate = share of months where the asset's next-12-month return had the same sign as the signal (rising = up, falling = down). The backtest columns use the data the signal was found on, so they are not out-of-sample. Live calls are the ones in the signal log below, each scored once 12 months have passed. That is the real test.</p>
+
+<h2>The impulse</h2>
+<img class=chart src="recent.png" alt="Private and headline credit impulse, last 3 years, with rising months shaded">
+<img class=chart src="impulse_full.png" alt="Private and headline credit impulse since 2013">
+
+<h2>Signal log</h2>
+<div class=scroll><table><tr><th>Logged</th><th>Data month</th><th>Signal</th><th class=n>Private impulse</th><th class=n>3m chg</th>
+<th class=n>Copper since</th><th class=n>Iron ore since</th><th class=n>AUD/USD since</th><th class=n>KOSPI since</th></tr><tr><td>2026-12-05</td><td>2026-10</td><td><span class='pill down'>FALLING</span></td><td class=n>-1.08</td><td class=n>-0.80</td><td class=n>+0.0%</td><td class=n>+0.0%</td><td class=n>+0.0%</td><td class=n>-0.3%</td></tr></table></div>
+<p class=note>Each row is written once, when that month's data first arrives, and never edited. "Since" = log return from the price on the logged date to now.</p>
+
+<h2>Method</h2>
+<p class=note>Impulse = (TSF flow over the last 12 months minus the 12 months before) / nominal GDP over the last 12 months. Private = RMB loans, FX loans, entrusted and trust loans, undiscounted bankers' acceptances, corporate bonds and equity (excludes government bonds). Sources: PBoC (via its tables, the MOFCOM data centre copy and monthly releases), NBS, FRED, Yahoo Finance.
+Code and full backtest: see the repository README and FINDINGS_v1.md.</p>
+</main></body></html>
